@@ -1,0 +1,26 @@
+
+---
+- name: Deploy FastAPI ML service locally
+  hosts: local
+  connection: local
+  vars:
+    project_dir: "C:/Users/Elina/Desktop/Master/обучение/ТРЕТИЙ СЕМЕСТР/DevOps/Final_project"
+    venv_dir: "{{ project_dir }}/venv"
+    app_module: "app.main:app"
+    app_port: 8000
+
+  tasks:
+    - name: Create virtual environment if not exists
+      ansible.builtin.command: python -m venv "{{ venv_dir }}"
+      args:
+        creates: "{{ venv_dir }}"
+
+    - name: Install requirements into venv
+      ansible.builtin.command: >
+        "{{ venv_dir }}/Scripts/pip.exe" install -r "{{ project_dir }}/requirements.txt"
+
+    - name: Run FastAPI app with uvicorn (background)
+      ansible.builtin.shell: >
+        "{{ venv_dir }}/Scripts/uvicorn.exe" {{ app_module }} --host 0.0.0.0 --port {{ app_port }}
+      async: 0
+      poll: 0

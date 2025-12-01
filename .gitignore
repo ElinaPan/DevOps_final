@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+evid_env/
+venv/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Reports (если большие)
+reports/*.html
+
+# Word temp files
+~$*.docx
+*.tmp
+
+# System
+.DS_Store
+
+# Unnecessary binaries
+*.log
+
+# IDE settings
+.vscode/
+.idea/
